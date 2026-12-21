@@ -2,11 +2,10 @@
 
 ## Set 1 – Retail Sales Reporting
 
-Retail sales team reporting across orders, order items, customers and products. Reference date: **2026-12-21**.
+R
 
 ## 1. SQL reporting queries and expected results
 
-The following tables show the expected result sets produced by the corresponding queries in `reports.sql`. Column names and values are retained from the supplied expected-output document.
 
 ### Q1. Top-5 products by revenue
 
@@ -105,10 +104,4 @@ The three pipelines are implemented in `reports.js` against `day6_retail_sales_d
 | 2. Top-5 Products | $match -> $unwind -> $group -> $project -> $sort -> $limit 5 | 103 Mechanical Keyboard (22,500.00) \| 101 Wireless Earbuds Pro (17,500.00) \| 107 Running Sneakers (9,600.00) \| 102 USB-C Fast Charger 65W (5,400.00) \| 105 Cold-Pressed Olive Oil (4,800.00) |
 | 3. Avg Basket / City | $match -> $addFields -> $group -> $project -> $sort | Delhi: 9,000.00 (1) \| Mumbai: 6,190.00 (5) \| Bengaluru: 5,200.00 (5) \| Hyderabad: 3,250.00 (1) |
 
-## Deliverables in this folder
 
-- `reports.sql` – SQL schema, sample data and reporting queries.
-- `reports.js` – MongoDB sample data and three aggregation pipelines.
-- This Markdown file – query purposes, expected result sets and required explanations.
-
-> **Execution note:** These are expected results documented from the supplied expected-output document and scripts. Run the SQL and MongoDB scripts in the target environments to verify the actual outputs before final submission.
