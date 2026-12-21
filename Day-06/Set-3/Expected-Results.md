@@ -110,10 +110,4 @@ The three pipelines operate on the `usage_events` collection created by `reports
 | --- | --- | --- | --- | --- |
 | 12 | 10 | 3030 | 303.00 | 252.50 |
 
-## Deliverables in this folder
 
-- `reports.sql` – SQL schema, sample data and reporting queries.
-- `reports.js` – MongoDB sample data and three aggregation pipelines.
-- This Markdown file – query purposes, expected result sets and required explanations.
-
-> **Execution note:** These are expected results documented from the supplied expected-output document and scripts. Run the SQL and MongoDB scripts in the target environments to verify the actual outputs before final submission.
