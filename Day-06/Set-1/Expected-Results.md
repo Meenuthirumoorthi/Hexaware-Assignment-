@@ -2,7 +2,7 @@
 
 ## Set 1 – Retail Sales Reporting
 
-R
+
 
 ## 1. SQL reporting queries and expected results
 
