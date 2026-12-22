@@ -1,27 +1,10 @@
 -- ============================================================================
 -- Day 6 - Set 1: Retail Sales Reporting (SQL Server 2025 / 2022+)
--- File: reports.sql
--- Purpose:
---   Self-contained setup (customers, products, orders, order_items, payments)
---   + 8 Reporting Queries (Task 1)
---   + Customer-friendly string/date/math formatting (Task 2)
---   + NULL behaviour demonstration in COUNT(*), COUNT(col), AVG (Task 3)
--- ============================================================================
+--
+CREATE DATABASE Day6_RetailSalesDB;
 
-IF DB_ID('Day6_RetailSalesDB') IS NULL
-BEGIN
-    CREATE DATABASE Day6_RetailSalesDB;
-END
 GO
-
 USE Day6_RetailSalesDB;
-GO
-
-IF OBJECT_ID('dbo.payments', 'U') IS NOT NULL DROP TABLE dbo.payments;
-IF OBJECT_ID('dbo.order_items', 'U') IS NOT NULL DROP TABLE dbo.order_items;
-IF OBJECT_ID('dbo.orders', 'U') IS NOT NULL DROP TABLE dbo.orders;
-IF OBJECT_ID('dbo.products', 'U') IS NOT NULL DROP TABLE dbo.products;
-IF OBJECT_ID('dbo.customers', 'U') IS NOT NULL DROP TABLE dbo.customers;
 GO
 
 CREATE TABLE dbo.customers (
