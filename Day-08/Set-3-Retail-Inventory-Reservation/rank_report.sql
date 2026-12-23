@@ -1,7 +1,5 @@
 /*
-DELIVERABLE: rank_report.sql
-This file includes both Task 2 (correlated subquery) and Tasks 3-4
-(CTE ranking and month-on-month LAG/LEAD).
+rank_report.sql
 Assumed Products(Product_ID, Product_Name, Category_ID, Stock)
 OrderLines(Order_ID, Product_ID, Quantity, UnitPrice)
 Orders(Order_ID, Order_Date)
