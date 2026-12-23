@@ -1,0 +1,28 @@
+DELIVERABLE: Note on isolation levels
+
+READ COMMITTED
+- Prevents reading another transaction's uncommitted changes.
+- With lock-based READ COMMITTED, read locks are generally released after
+  each statement. A second SELECT in the same transaction may see a newer
+  committed value (non-repeatable read).
+- Two-session demonstration:
+  Session 1: BEGIN TRAN; SELECT Balance for account 101; keep transaction open.
+  Session 2: UPDATE that account's Balance; COMMIT.
+  Session 1: SELECT Balance again. It may see the new committed balance.
+
+SNAPSHOT
+- Reads row versions as of the start of the transaction.
+- Enable once in the practice database:
+  ALTER DATABASE YourPracticeDB SET ALLOW_SNAPSHOT_ISOLATION ON;
+- Session 1:
+  SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+  BEGIN TRAN; SELECT Balance; wait; SELECT Balance again; COMMIT.
+- Session 2 updates and commits the same account between Session 1's reads.
+  Session 1 continues seeing its transaction-start version.
+- SNAPSHOT uses row versioning and can report an update conflict if concurrent
+  transactions try to update the same row.
+
+MongoDB multi-document transaction cost
+- Transactions are useful when multiple documents must succeed or fail together.
+- They add coordination, session, version/logging and resource overhead.
+- Prefer a single-document atomic update when the data model allows it.
