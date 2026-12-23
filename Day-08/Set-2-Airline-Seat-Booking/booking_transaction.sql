@@ -1,5 +1,5 @@
 /*
-DELIVERABLE: booking_transaction.sql
+booking_transaction.sql
 Assumed tables:
 Seats(Flight_ID, Seat_No, Status)
 Bookings(Booking_ID IDENTITY PRIMARY KEY, Flight_ID, Seat_No, Passenger_ID, Fare)
@@ -37,18 +37,4 @@ BEGIN CATCH
     THROW;
 END CATCH;
 
-/*
-Two-session test:
-1. Open this script in two SSMS windows.
-2. Use the same Flight_ID and Seat_No in both.
-3. Start both requests close together.
-4. The first successful update books the seat.
-5. The other request waits/rechecks and updates zero rows, then raises
-   'Seat is not available'. Only one booking should be inserted.
 
-Compare isolation levels by running the seat check in transactions with
-READ COMMITTED and SERIALIZABLE. SERIALIZABLE holds key-range protection
-for qualifying reads until transaction end. Exact blocking/deadlock results
-depend on indexes and query shape; the conditional UPDATE and unique
-constraint are the important safeguards.
-*/
