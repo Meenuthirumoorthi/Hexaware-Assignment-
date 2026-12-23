@@ -1,0 +1,25 @@
+DELIVERABLE: Short explanation of observed behaviour
+
+READ COMMITTED
+- A transaction reads only committed data.
+- If Session 1 changes the seat status and holds the transaction open,
+  Session 2's conflicting update generally waits.
+- After Session 1 commits, Session 2 rechecks the condition. The seat is no
+  longer Available, so its conditional update affects zero rows.
+- The application should report that the seat is unavailable.
+
+SERIALIZABLE
+- Provides stronger isolation by protecting qualifying key ranges.
+- A second session trying to read/insert a conflicting seat reservation may
+  wait or encounter a deadlock, depending on the query and indexes.
+- The application must handle errors and safely retry when appropriate.
+
+Observed result to record after your own run:
+- Session 1 result:
+- Session 2 result:
+- Isolation level used:
+- Any blocking/deadlock message:
+
+RANK vs DENSE_RANK
+- RANK leaves gaps after tied values (1, 1, 3).
+- DENSE_RANK does not leave gaps (1, 1, 2).
