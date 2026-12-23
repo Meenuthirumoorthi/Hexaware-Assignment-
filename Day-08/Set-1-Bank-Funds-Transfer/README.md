@@ -1,4 +1,3 @@
-This folder contains three business scenario solutions:
 
 Set 1 – Bank Funds Transfer:
 SQL Server transactions
