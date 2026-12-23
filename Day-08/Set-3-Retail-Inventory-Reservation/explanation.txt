@@ -1,0 +1,19 @@
+DELIVERABLE: Explanation note
+
+When is a MongoDB multi-document transaction required?
+- Use it when several documents/collections must be updated as one operation.
+- Example: reduce product stock, insert an order document and insert order
+  line documents. If one step fails, abort so the others are not kept.
+
+When is a single-document atomic update sufficient?
+- Use it when the required change can be made to one document.
+- MongoDB guarantees atomicity for a single-document write.
+- Example: update one product's stock using $inc with a condition that stock
+  is at least the requested quantity.
+
+What happens if payment fails?
+- If payment and reservation work are coordinated inside the same database
+  transaction, abort the transaction to undo database changes.
+- If payment is processed by an external payment provider, a database
+  transaction cannot automatically reverse that external payment.
+  Use a compensating action (for example, release reserved stock) or a saga.
