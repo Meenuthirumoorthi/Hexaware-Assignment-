@@ -1,0 +1,32 @@
+Cursor versus set-based timing comparison
+
+Expected observation:
+- Cursor: processes each prepaid subscriber below the threshold one at a time and executes a separate INSERT for each subscriber.
+- Set-based: inserts all qualifying subscribers using one INSERT...SELECT statement.
+- For a large number of subscribers, the set-based statement will generally take less time because it avoids repeated cursor fetches and per-row statement execution.
+
+Measure actual execution time in your SQL Server environment; do not write invented timings.
+
+Suggested test:
+1. Use the same test dataset for both runs.
+2. Ensure the test notification rows are cleared before each run.
+3. Enable actual execution statistics or measure elapsed time in SSMS.
+4. Run the cursor procedure and record elapsed time.
+5. Clear the test rows, run the set-based INSERT...SELECT, and record elapsed time.
+6. Repeat each test several times and compare the average.
+
+Example timing commands:
+SET STATISTICS TIME ON;
+EXEC dbo.usp_InsertLowBalanceNotifications_Cursor;
+SET STATISTICS TIME OFF;
+
+SET STATISTICS TIME ON;
+INSERT dbo.NotificationLog(SubscriberID, MessageText)
+SELECT SubscriberID,
+       CONCAT('Low balance alert. Current balance: ', CONVERT(VARCHAR(30), Balance))
+FROM dbo.Subscribers
+WHERE AccountType = 'Prepaid' AND Balance < 50;
+SET STATISTICS TIME OFF;
+
+Conclusion:
+Use the measured results from your own SQL Server instance. The set-based method is normally preferred for this bulk notification task.
