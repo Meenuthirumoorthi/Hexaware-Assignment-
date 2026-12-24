@@ -1,0 +1,20 @@
+Cursor versus set-based processing
+
+Cursor approach:
+- Reads qualifying orders one row at a time.
+- Executes one INSERT for each order.
+- Useful when each row needs different procedural decisions or external processing.
+- Usually slower for large datasets because of repeated row-by-row work.
+
+Set-based approach:
+- Uses one INSERT...SELECT statement for all qualifying orders.
+- SQL Server can optimize the operation as a set.
+- Usually faster, shorter, and easier to maintain for this task.
+
+Conclusion:
+For inserting the same type of follow-up row for many pending orders, prefer INSERT...SELECT. Use a cursor only when row-by-row logic is genuinely required.
+
+SQL Server view versus MongoDB view:
+- A SQL Server view is a named query over tables and can support updates in certain simple cases.
+- A MongoDB view is a read-only aggregation pipeline over a source collection.
+- Both provide a reusable, restricted presentation of underlying data; neither should be treated as a substitute for permissions on sensitive base data.
