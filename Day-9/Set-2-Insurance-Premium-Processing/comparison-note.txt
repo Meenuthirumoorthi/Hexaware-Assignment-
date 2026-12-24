@@ -1,0 +1,15 @@
+Cursor versus set-based processing
+
+Cursor:
+- Visits each lapsed policy separately.
+- Updates the policy and inserts one audit/log row during each loop.
+- Easy to follow for row-by-row actions, but incurs repeated operations.
+
+Set-based:
+- Updates every qualifying policy in one UPDATE statement.
+- Uses the OUTPUT clause to capture each old and new status.
+- Inserts all log rows from the captured result in one INSERT...SELECT.
+- Usually performs better and is easier to maintain for bulk changes.
+
+Conclusion:
+The set-based UPDATE...OUTPUT approach is preferred when the same status change and logging rule applies to many policies. Test both approaches with the same data volume and indexes before making performance claims.
